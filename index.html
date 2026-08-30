@@ -1,0 +1,3408 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>IA ou Real?</title>
+
+<style>
+
+/* =========================================================
+   RESET
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #03030a;
+    color: white;
+    overflow-x: hidden;
+}
+
+
+/* =========================================================
+   UNIVERSO
+========================================================= */
+
+#universo {
+    position: fixed;
+    inset: 0;
+    z-index: -10;
+    overflow: hidden;
+    background:
+        radial-gradient(
+            circle at center,
+            #161642 0%,
+            #09091d 40%,
+            #020207 100%
+        );
+}
+
+.estrelas {
+    position: absolute;
+    inset: -50%;
+    background-image:
+        radial-gradient(circle, white 1px, transparent 1px),
+        radial-gradient(circle, rgba(255,255,255,.7) 1px, transparent 1px),
+        radial-gradient(circle, rgba(140,120,255,.8) 1px, transparent 1px);
+    background-size:
+        120px 120px,
+        180px 180px,
+        250px 250px;
+
+    animation:
+        movimentoEstrelas 25s linear infinite;
+}
+
+@keyframes movimentoEstrelas {
+
+    from {
+        transform: translate(0, 0) rotate(0deg);
+    }
+
+    to {
+        transform: translate(-150px, -200px) rotate(5deg);
+    }
+
+}
+
+.galaxia {
+    position: absolute;
+
+    width: 900px;
+    height: 500px;
+
+    left: 50%;
+    top: 50%;
+
+    transform:
+        translate(-50%, -50%)
+        rotate(-20deg);
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            ellipse,
+            rgba(154, 84, 255, .55),
+            rgba(72, 40, 180, .25) 35%,
+            rgba(20, 20, 80, .1) 55%,
+            transparent 70%
+        );
+
+    filter: blur(15px);
+
+    animation: galaxia 20s linear infinite;
+}
+
+@keyframes galaxia {
+
+    from {
+        transform:
+            translate(-50%, -50%)
+            rotate(-20deg);
+    }
+
+    to {
+        transform:
+            translate(-50%, -50%)
+            rotate(340deg);
+    }
+
+}
+
+
+/* =========================================================
+   INTRODUÇÃO
+========================================================= */
+
+#intro {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    padding: 25px;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(10,10,35,.2),
+            rgba(0,0,0,.6)
+        );
+
+    z-index: 20;
+}
+
+.intro-conteudo {
+    width: 100%;
+    max-width: 900px;
+
+    animation:
+        aparecer 1.5s ease;
+}
+
+@keyframes aparecer {
+
+    from {
+        opacity: 0;
+        transform: scale(.7);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+}
+
+.logo {
+    font-size: clamp(55px, 10vw, 110px);
+
+    font-weight: 900;
+
+    letter-spacing: -5px;
+
+    margin-bottom: 20px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #7b4dff,
+            #00d9ff,
+            #e44cff
+        );
+
+    -webkit-background-clip: text;
+
+    background-clip: text;
+
+    color: transparent;
+
+    filter:
+        drop-shadow(
+            0 0 30px
+            rgba(125,70,255,.4)
+        );
+}
+
+.intro-pergunta {
+    font-size: clamp(24px, 4vw, 45px);
+
+    font-weight: 800;
+
+    line-height: 1.2;
+
+    margin-bottom: 45px;
+}
+
+.aura-destaque {
+    color: #62ff9b;
+    text-shadow: 0 0 18px rgba(70, 255, 145, .75);
+}
+
+.configuracoes {
+    width: min(520px, 100%);
+    margin: 0 auto 28px;
+    padding: 20px;
+    border: 1px solid rgba(98, 255, 155, .45);
+    border-radius: 18px;
+    background: rgba(0, 255, 130, .08);
+}
+
+.configuracoes h2 {
+    margin-bottom: 16px;
+    color: #8effb8;
+    font-size: 18px;
+}
+
+.campos-configuracao {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.campo-configuracao {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-align: left;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.campo-configuracao input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid rgba(255, 255, 255, .2);
+    border-radius: 10px;
+    color: white;
+    background: rgba(0, 0, 0, .25);
+    font: inherit;
+}
+
+#comecar {
+    border: none;
+
+    padding:
+        18px
+        45px;
+
+    border-radius: 50px;
+
+    color: white;
+
+    font-size: 19px;
+
+    font-weight: 900;
+
+    cursor: pointer;
+
+    background:
+        linear-gradient(
+            90deg,
+            #7146ff,
+            #b638ff
+        );
+
+    box-shadow:
+        0 0 25px
+        rgba(120,60,255,.5);
+
+    transition: .25s;
+}
+
+#comecar:hover {
+
+    transform: scale(1.08);
+
+    box-shadow:
+        0 0 60px
+        rgba(150,80,255,.8);
+
+}
+
+
+/* =========================================================
+   ÁREA DO JOGO
+========================================================= */
+
+#jogo {
+    display: none;
+
+    height: 100vh;
+
+    overflow: hidden;
+
+    padding:
+        25px
+        15px
+        15px;
+}
+
+.topo {
+
+    width: min(1000px, 100%);
+
+    margin:
+        0 auto
+        25px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 15px;
+}
+
+.titulo {
+
+    font-size: 25px;
+
+    font-weight: 900;
+}
+
+.pontuacao {
+
+    padding:
+        10px
+        20px;
+
+    border-radius: 30px;
+
+    background:
+        rgba(255,255,255,.07);
+
+    border:
+        1px solid
+        rgba(255,255,255,.1);
+
+    font-weight: bold;
+}
+
+#pontos {
+
+    color: #a98cff;
+
+}
+
+
+/* =========================================================
+   CARD
+========================================================= */
+
+.container {
+
+    width: min(1000px, 100%);
+
+    margin: auto;
+}
+
+.card {
+
+    padding: 25px;
+
+    border-radius: 25px;
+
+    background:
+        rgba(13,13,32,.85);
+
+    border:
+        1px solid
+        rgba(255,255,255,.1);
+
+    backdrop-filter: blur(20px);
+
+    box-shadow:
+        0 20px 80px
+        rgba(0,0,0,.5);
+
+}
+
+.numero {
+
+    color: #a78cff;
+
+    font-size: 14px;
+
+    font-weight: 900;
+
+    letter-spacing: 1px;
+
+    margin-bottom: 15px;
+
+}
+
+
+/* =========================================================
+   ÁREA DO CONTEÚDO
+========================================================= */
+
+.area-conteudo {
+
+    display: flex;
+
+    flex-direction: row;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 15px;
+
+}
+
+
+/* =========================================================
+   IMAGEM
+========================================================= */
+
+#imagem {
+
+    display: none;
+
+    width: auto;
+
+    max-width: 100%;
+
+    max-height: clamp(120px, calc(100vh - 560px), 480px);
+
+    object-fit: contain;
+
+    border-radius: 18px;
+
+    box-shadow:
+        0 15px 50px
+        rgba(0,0,0,.5);
+
+    animation:
+        entradaConteudo .4s ease;
+
+    flex: 1;
+
+    min-width: 0;
+}
+
+
+/* =========================================================
+   TEXTO
+========================================================= */
+
+#texto {
+
+    display: none;
+
+    width: 100%;
+
+    padding:
+        50px
+        35px;
+
+    border-radius: 18px;
+
+    background:
+        rgba(255,255,255,.05);
+
+    border:
+        1px solid
+        rgba(255,255,255,.08);
+
+    text-align: center;
+
+    font-size:
+        clamp(
+            22px,
+            4vw,
+            36px
+        );
+
+    line-height: 1.5;
+
+    font-weight: 700;
+
+    animation:
+        entradaConteudo .4s ease;
+
+    flex: 1;
+
+    min-width: 0;
+}
+
+@keyframes entradaConteudo {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(15px)
+            scale(.98);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+
+    }
+
+}
+
+
+/* =========================================================
+   FONTE
+========================================================= */
+
+#fonte {
+
+    display: none;
+
+    width: 100%;
+
+    margin-top: 15px;
+
+    padding:
+        14px
+        18px;
+
+    border-radius: 12px;
+
+    background:
+        rgba(255,255,255,.05);
+
+    border:
+        1px solid
+        rgba(255,255,255,.1);
+
+    color: #bdbdcc;
+
+    text-align: center;
+
+    font-size: 14px;
+
+    line-height: 1.5;
+
+    animation:
+        aparecerFonte .4s ease;
+}
+
+#fonte strong {
+
+    color: white;
+
+}
+
+#fonte a {
+
+    color: #9e82ff;
+
+    text-decoration: none;
+
+}
+
+#fonte a:hover {
+
+    text-decoration: underline;
+
+}
+
+@keyframes aparecerFonte {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(10px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0);
+
+    }
+
+}
+
+
+/* =========================================================
+   RESULTADO
+========================================================= */
+
+#resultado {
+
+    display: none;
+
+    margin-top: 20px;
+
+    padding: 18px;
+
+    border-radius: 15px;
+
+    text-align: center;
+
+    font-size: 23px;
+
+    font-weight: 900;
+
+}
+
+#resultado .detalhe {
+
+    display: block;
+
+    margin-top: 7px;
+
+    font-size: 15px;
+
+    font-weight: normal;
+
+    color: rgba(255,255,255,.75);
+
+}
+
+.acertou {
+
+    background:
+        rgba(0,255,130,.1);
+
+    border:
+        1px solid
+        rgba(0,255,130,.7);
+
+    color: #54ffa9;
+
+}
+
+.errou {
+
+    background:
+        rgba(255,40,70,.1);
+
+    border:
+        1px solid
+        rgba(255,60,80,.7);
+
+    color: #ff7180;
+
+}
+
+
+/* =========================================================
+   BOTÕES
+========================================================= */
+
+.botoes {
+
+    display: grid;
+
+    grid-template-columns:
+        1fr
+        1fr;
+
+    gap: 15px;
+
+    margin-top: 20px;
+
+}
+
+.botao {
+
+    border: none;
+
+    border-radius: 15px;
+
+    padding:
+        20px;
+
+    color: white;
+
+    font-size: 19px;
+
+    font-weight: 900;
+
+    cursor: pointer;
+
+    transition: .2s;
+
+}
+
+.botao:hover {
+
+    transform:
+        translateY(-3px);
+
+}
+
+.botao:active {
+
+    transform:
+        scale(.97);
+
+}
+
+.botao:disabled {
+
+    cursor: not-allowed;
+
+    opacity: .6;
+
+    transform: none;
+
+}
+
+.ia {
+
+    background:
+        linear-gradient(
+            135deg,
+            #703cff,
+            #b42cff
+        );
+
+}
+
+.real {
+
+    background:
+        linear-gradient(
+            135deg,
+            #00a879,
+            #00d5a0
+        );
+
+}
+
+.proximo {
+
+    display: none;
+
+    width: auto;
+
+    min-width: 120px;
+
+    margin-top: 0;
+
+    background:
+        linear-gradient(
+            90deg,
+            #353542,
+            #555565
+        );
+
+}
+
+
+/* =========================================================
+   TELA FINAL
+========================================================= */
+
+#final {
+
+    display: none;
+
+    min-height: 100vh;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+    padding: 30px;
+
+}
+
+.final-conteudo {
+
+    width: min(700px, 100%);
+
+}
+
+.final-titulo {
+
+    font-size:
+        clamp(
+            40px,
+            8vw,
+            75px
+        );
+
+    margin-bottom: 20px;
+
+}
+
+.final-pontos {
+
+    font-size: 30px;
+
+    color: #aa91ff;
+
+    margin-bottom: 15px;
+
+}
+
+.final-porcentagem {
+
+    color: #aaa;
+
+    font-size: 18px;
+
+    margin-bottom: 35px;
+
+}
+
+.final-premio {
+    margin-bottom: 14px;
+    font-size: 20px;
+    font-weight: 900;
+}
+
+.premio-ganho { color: #62ff9b; }
+.premio-perdido { color: #ff8b98; }
+
+.final-mensagem {
+    margin: -15px auto 30px;
+    max-width: 520px;
+    color: #dedeea;
+    font-size: 17px;
+    line-height: 1.45;
+}
+
+#reiniciar {
+
+    border: none;
+
+    padding:
+        17px
+        40px;
+
+    border-radius: 50px;
+
+    color: white;
+
+    background:
+        linear-gradient(
+            90deg,
+            #7146ff,
+            #b638ff
+        );
+
+    font-size: 18px;
+
+    font-weight: 900;
+
+    cursor: pointer;
+
+    transition: .2s;
+
+}
+
+#reiniciar:hover {
+
+    transform: scale(1.06);
+
+}
+
+
+/* =========================================================
+   RESPONSIVO
+========================================================= */
+
+@media(max-width: 600px) {
+
+    #jogo {
+
+        padding:
+            15px
+            10px
+            40px;
+
+    }
+
+    .topo {
+
+        flex-direction: column;
+
+        text-align: center;
+
+    }
+
+    .card {
+
+        padding: 15px;
+
+    }
+
+    .botoes {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .proximo {
+
+        min-width: 100px;
+
+        padding: 15px 10px;
+
+        font-size: 15px;
+
+    }
+
+    .campos-configuracao {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    #imagem {
+
+        max-height: clamp(120px, calc(100vh - 620px), 300px);
+
+    }
+
+    #texto {
+
+        padding:
+            35px
+            20px;
+
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     UNIVERSO
+===================================================== -->
+
+<div id="universo">
+
+    <div class="estrelas"></div>
+
+    <div class="galaxia"></div>
+
+</div>
+
+
+<!-- =====================================================
+     INTRO
+===================================================== -->
+
+<section id="intro">
+
+    <div class="intro-conteudo">
+
+        <div class="logo">
+            IA OU REAL?
+        </div>
+
+        <div class="intro-pergunta">
+            Será que você <span class="aura-destaque">farma aura</span> nesse desafio?
+        </div>
+
+        <div class="configuracoes">
+            <h2>⚙️ Configure o desafio</h2>
+
+            <div class="campos-configuracao">
+                <label class="campo-configuracao">
+                    Quantas perguntas?
+                    <input id="quantidadePerguntas" type="number" min="1" value="10">
+                </label>
+
+                <label class="campo-configuracao">
+                    Acertos para ganhar o prêmio
+                    <input id="acertosPremio" type="number" min="1" value="7">
+                </label>
+            </div>
+        </div>
+
+        <button id="comecar">
+            COMEÇAR DESAFIO
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     JOGO
+===================================================== -->
+
+<section id="jogo">
+
+    <div class="topo">
+
+        <div class="titulo">
+            🧠 IA OU REAL?
+        </div>
+
+        <div class="pontuacao">
+            Pontos:
+            <span id="pontos">0</span>
+        </div>
+
+    </div>
+
+
+    <div class="container">
+
+        <div class="card">
+
+            <div class="numero">
+
+                DESAFIO
+                <span id="numero">1</span>
+                /
+                <span id="total">0</span>
+
+            </div>
+
+
+            <div class="area-conteudo">
+
+                <img
+                    id="imagem"
+                    src=""
+                    alt="Imagem do desafio"
+                >
+
+                <div id="texto"></div>
+
+                <button
+                    id="proximo"
+                    class="botao proximo"
+                    onclick="proximoDesafio()"
+                >
+                    PRÓXIMO →
+                </button>
+
+            </div>
+
+            <!-- A FONTE APARECE AQUI -->
+
+            <div id="fonte"></div>
+
+
+            <!-- RESULTADO -->
+
+            <div id="resultado"></div>
+
+
+            <!-- BOTÕES -->
+
+            <div class="botoes">
+
+                <button
+                    class="botao ia"
+                    onclick="responder('ia')"
+                >
+                    🤖 É IA
+                </button>
+
+                <button
+                    class="botao real"
+                    onclick="responder('real')"
+                >
+                    📷 É REAL
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     FINAL
+===================================================== -->
+
+<section id="final">
+
+    <div class="final-conteudo">
+
+        <div class="final-titulo">
+            🔥 DESAFIO CONCLUÍDO!
+        </div>
+
+        <div class="final-pontos">
+
+            <span id="pontosFinal">0</span>
+            pontos
+
+        </div>
+
+        <div class="final-porcentagem">
+
+            Aproveitamento:
+            <span id="porcentagem">0%</span>
+
+        </div>
+
+        <div id="premioFinal" class="final-premio"></div>
+
+        <div id="mensagemFinal" class="final-mensagem"></div>
+
+        <button
+            id="reiniciar"
+            onclick="reiniciarJogo()"
+        >
+            JOGAR NOVAMENTE
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<script>
+
+/* =========================================================
+   CONFIGURAÇÃO DAS IMAGENS
+=========================================================
+
+   Coloque suas imagens dentro da pasta:
+
+   imagens/
+
+   Depois registre elas aqui.
+
+   resposta:
+       "ia"
+       "real"
+
+   fonte:
+       texto que aparecerá embaixo
+       depois que o jogador responder.
+
+   link:
+       opcional.
+       Se colocar um link, a fonte vira clicável.
+
+========================================================= */
+
+
+const imagens = [
+
+    {
+        arquivo: "imagens/foto1.avif",
+
+        resposta: "ia",
+
+        fonte: "Tech Tudo, gerado com Nano Banana ",
+
+        link: ""
+    },
+
+
+    {
+        arquivo: "imagens/foto2.avif",
+
+        resposta: "ia",
+
+        fonte: "Imagem gerada por inteligência artificial, através do Nano Banana",
+
+        link: ""
+    },
+
+
+    {
+        arquivo: "imagens/foto3.avif",
+
+        resposta: "real",
+
+        fonte: "Foto de lançamento do modelo OPPO X9 PRO",
+
+        link: ""
+    },
+
+
+    {
+        arquivo: "imagens/foto4.avif",
+
+        resposta: "ia",
+
+        fonte: "Imagem gerada por IA, com Nano ",
+
+        link: ""
+    },
+
+
+    {
+        arquivo: "imagens/foto5.avif",
+
+        resposta: "ia",
+
+        fonte: "Gerado com ChatGPT pela equipe do Tech Tudo ",
+
+        link: ""
+    },
+
+
+    {
+        arquivo: "imagens/foto6.avif",
+
+        resposta: "real",
+
+        fonte: "Foto do FreePik, autor desconhecido",
+
+        link: ""
+    },     {
+        arquivo: "imagens/foto7.avif",
+
+        resposta: "real",
+
+        fonte: "Foto tirada com um Galaxy S26 Ultra pela editora de celulares da Tech Tudo, Ana Letícia Loubak",
+
+        link: ""
+    }, 
+    {
+        arquivo: "imagens/foto8.avif",
+
+        resposta: "ia",
+
+        fonte: "Foto postado por usuário no Twitter, imagem gerada com o Nano Banana",
+
+        link: ""
+    }, 
+    {
+        arquivo: "imagens/foto9.jpg",
+
+        resposta: "real",
+
+        fonte: "Foto de uma pessoal real disponível no site Humanizeai",
+
+        link: ""
+    }, 
+    {
+        arquivo: "imagens/foto10.jpg",
+
+        resposta: "real",
+
+        fonte: "Foto de pessoal real retirada do Humanizeai",
+
+        link: ""
+    }, 
+    {
+        arquivo: "imagens/foto11.jpg",
+
+        resposta: "ia",
+
+        fonte: "Gerado com Nano Banana",
+
+        link: ""
+    }, 
+    {
+        arquivo: "imagens/foto12.jpg",
+
+        resposta: "ia",
+
+        fonte: "Gerado com Nano Banana",
+
+        link: ""
+    }, 
+    {
+        arquivo: "imagens/foto13.jpg",
+
+        resposta: "ia",
+
+        fonte: "Gerado com Nano Banana",
+
+        link: ""
+    }, 
+    {
+        arquivo: "imagens/foto14.webp",
+
+        resposta: "real",
+
+        fonte: "Retirada de Quizu",
+
+        link: ""
+    }, 
+    {
+        arquivo: "imagens/foto15.webp",
+
+        resposta: "ia",
+
+        fonte: "Retirada de Quizu",
+
+        link: ""
+    }, 
+    {
+        arquivo: "imagens/foto16.webp",
+
+        resposta: "ia",
+
+        fonte: "Retirada de Quizu",
+
+        link: ""
+    }, 
+    {
+        arquivo: "imagens/foto17.webp",
+
+        resposta: "real",
+
+        fonte: "Retirada de Quizu",
+
+        link: ""
+    }, 
+    {
+        arquivo: "imagens/foto18.webp",
+
+        resposta: "real",
+
+        fonte: "Retirada de Quizu",
+
+        link: ""
+    }, 
+    {
+        arquivo: "imagens/foto19.webp",
+
+        resposta: "real",
+
+        fonte: "Retirada de Quizu",
+
+        link: ""
+    }, 
+    {
+        arquivo: "imagens/foto20.webp",
+
+        resposta: "ia",
+
+        fonte: "Retirada de Quizu",
+
+        link: ""
+    }, 
+    {
+        arquivo: "imagens/foto21.webp",
+
+        resposta: "ia",
+
+        fonte: "Retirada de Quizu",
+
+        link: ""
+    }, 
+    {
+        arquivo: "imagens/foto22.webp",
+
+        resposta: "real",
+
+        fonte: "Retirada de Quizu",
+
+        link: ""
+    }, 
+    {
+        arquivo: "imagens/foto23.webp",
+
+        resposta: "real",
+
+        fonte: "Retirada de Quizu",
+
+        link: ""
+    }, 
+    {
+        arquivo: "imagens/foto24.webp",
+
+        resposta: "real",
+
+        fonte: "Retirada de Quizu",
+
+        link: ""
+    }, 
+    {
+        arquivo: "imagens/foto25.webp",
+
+        resposta: "ia",
+
+        fonte: "Retirada de Quizu",
+
+        link: ""
+    }, 
+    {
+        arquivo: "imagens/foto26.webp",
+
+        resposta: "ia",
+
+        fonte: "Retirada de Quizu",
+
+        link: ""
+    }, 
+    {
+        arquivo: "imagens/foto27.webp",
+
+        resposta: "real",
+
+        fonte: "Retirada de Quizu",
+
+        link: ""
+    }, 
+    {
+        arquivo: "imagens/foto28.webp",
+
+        resposta: "real",
+
+        fonte: "Retirada de Quizu",
+
+        link: ""
+    }, 
+    {
+        arquivo: "imagens/foto29.webp",
+
+        resposta: "real",
+
+        fonte: "Retirada de Quizu",
+
+        link: ""
+    }, 
+    {
+        arquivo: "imagens/foto30.webp",
+
+        resposta: "real",
+
+        fonte: "Retirada de Quizu",
+
+        link: ""
+    }, 
+    {
+        arquivo: "imagens/foto31.webp",
+
+        resposta: "real",
+
+        fonte: "Retirada de Quizu",
+
+        link: ""
+    }, 
+    {
+        arquivo: "imagens/foto32.webp",
+
+        resposta: "ia",
+
+        fonte: "Retirada de Quizu",
+
+        link: ""
+    }, 
+    {
+        arquivo: "imagens/foto33.webp",
+
+        resposta: "real",
+
+        fonte: "Retirada de Quizu",
+
+        link: ""
+    }, 
+    {
+        arquivo: "imagens/foto34.webp",
+
+        resposta: "real",
+
+        fonte: "Retirada de Quizu",
+
+        link: ""
+    }, 
+    {
+        arquivo: "imagens/foto35.webp",
+
+        resposta: "ia",
+
+        fonte: "Retirada de Quizu",
+
+        link: ""
+    }, 
+    {
+        arquivo: "imagens/foto36.webp",
+
+        resposta: "real",
+
+        fonte: "Retirada de Quizu",
+
+        link: ""
+    }, 
+    {
+        arquivo: "imagens/foto37.webp",
+
+        resposta: "real",
+
+        fonte: "Retirada de Quizu",
+
+        link: ""
+    }, 
+    {
+        arquivo: "imagens/foto38.webp",
+
+        resposta: "ia",
+
+        fonte: "Retirada de Quizu",
+
+        link: ""
+    }, 
+    {
+        arquivo: "imagens/foto39.webp",
+
+        resposta: "ia",
+
+        fonte: "Retirada de Quizu",
+
+        link: ""
+    }, 
+    {
+        arquivo: "imagens/foto40.webp",
+
+        resposta: "real",
+
+        fonte: "Retirada de Quizu",
+
+        link: ""
+    }, 
+    {
+        arquivo: "imagens/foto41.webp",
+
+        resposta: "ia",
+
+        fonte: "Retirada de Quizu",
+
+        link: ""
+    }, 
+    {
+        arquivo: "imagens/foto42.webp",
+
+        resposta: "ia",
+
+        fonte: "Retirada de Quizu",
+
+        link: ""
+    }, 
+    {
+        arquivo: "imagens/foto43.webp",
+
+        resposta: "ia",
+
+        fonte: "Retirada de Quizu",
+
+        link: ""
+    }, 
+    {
+        arquivo: "imagens/foto44.webp",
+
+        resposta: "ia",
+
+        fonte: "Retirada de Quizu",
+
+        link: ""
+    }, 
+    {
+        arquivo: "imagens/foto45.webp",
+
+        resposta: "real",
+
+        fonte: "Retirada de Quizu",
+
+        link: ""
+    }
+
+
+
+];
+
+
+
+/* =========================================================
+   TEXTOS
+=========================================================
+
+   Você pode misturar textos com imagens.
+
+========================================================= */
+
+
+const textos = [
+
+{
+        conteudo: "O que fazemos na vida ecoa na eternidade.",
+        resposta: "real",
+        fonte: "Referência: Gladiador (2000) — filme",
+        link: ""
+    },
+
+    {
+        conteudo: "Às vezes, a pessoa que mais precisa de uma segunda chance é aquela que menos acredita que merece uma.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial",
+        link: ""
+    },
+
+    {
+        conteudo: "A vida encontra um jeito.",
+        resposta: "real",
+        fonte: "Referência: Jurassic Park (1993) — filme",
+        link: ""
+    },
+
+    {
+        conteudo: "O futuro não é decidido por aquilo que sabemos, mas pelo que escolhemos fazer com aquilo que ainda não sabemos.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial",
+        link: ""
+    },
+
+    {
+        conteudo: "Não importa o quão devagar você vá, desde que não pare.",
+        resposta: "real",
+        fonte: "Provérbio tradicional atribuído a Confúcio",
+        link: ""
+    },
+
+    {
+        conteudo: "Algumas despedidas não encerram histórias; apenas mudam a forma como elas continuam dentro de nós.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial",
+        link: ""
+    },
+
+    {
+        conteudo: "O passado pode doer. Mas, do meu modo de ver, você pode fugir dele ou aprender com ele.",
+        resposta: "real",
+        fonte: "Referência: O Rei Leão — Disney",
+        link: ""
+    },
+
+    {
+        conteudo: "Conhecer a si mesmo talvez seja a viagem mais longa que uma pessoa pode fazer sem sair do lugar.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial",
+        link: ""
+    },
+
+    {
+        conteudo: "Aquele que conquista os outros é poderoso; aquele que conquista a si mesmo é forte.",
+        resposta: "real",
+        fonte: "Referência: Tao Te Ching — Laozi",
+        link: ""
+    },
+
+    {
+        conteudo: "Nenhuma máquina pode decidir o que uma lembrança significa para quem a viveu.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial",
+        link: ""
+    },
+
+    {
+        conteudo: "A flor que desabrocha na adversidade é a mais rara e bela de todas.",
+        resposta: "real",
+        fonte: "Referência: Mulan — Disney",
+        link: ""
+    },
+
+    {
+        conteudo: "Talvez maturidade seja perceber que nem toda batalha precisa ser vencida para que a vida continue.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial",
+        link: ""
+    },
+
+    {
+        conteudo: "Não são nossas habilidades que mostram quem realmente somos. São nossas escolhas.",
+        resposta: "real",
+        fonte: "Referência: Harry Potter e a Câmara Secreta — J. K. Rowling",
+        link: ""
+    },
+
+    {
+        conteudo: "A liberdade começa quando deixamos de pedir permissão para sermos aquilo que já somos.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial",
+        link: ""
+    },
+
+    {
+        conteudo: "O homem que pergunta é um tolo por um minuto, o homem que não pergunta é um tolo por toda a vida.",
+        resposta: "real",
+        fonte: "Provérbio chinês tradicional",
+        link: ""
+    },
+
+    {
+        conteudo: "Uma resposta rápida pode resolver uma dúvida, mas uma pergunta bem feita pode mudar uma vida inteira.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial",
+        link: ""
+    },
+
+    {
+        conteudo: "A vida é como uma caixa de chocolates. Você nunca sabe o que vai encontrar.",
+        resposta: "real",
+        fonte: "Referência: Forrest Gump (1994) — filme",
+        link: ""
+    },
+
+    {
+        conteudo: "O silêncio também pode ser uma resposta, especialmente quando as palavras já não conseguem explicar o que sentimos.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial",
+        link: ""
+    },
+
+    {
+        conteudo: "Não há nada de errado em ter medo. O medo é uma reação natural. O problema é deixar que ele controle suas decisões.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial",
+        link: ""
+    },
+
+    {
+        conteudo: "O caminho de mil milhas começa com um único passo.",
+        resposta: "real",
+        fonte: "Referência: Tao Te Ching — Laozi",
+        link: ""
+    },
+
+    {
+        conteudo: "Mesmo quando todas as portas parecem fechadas, ainda existe a possibilidade de que você esteja diante da porta errada.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial",
+        link: ""
+    },
+
+    {
+        conteudo: "Depois de todo esse tempo? Sempre.",
+        resposta: "real",
+        fonte: "Referência: Harry Potter e as Relíquias da Morte — J. K. Rowling",
+        link: ""
+    },
+
+    {
+        conteudo: "O mundo muda lentamente, mas uma única decisão pode mudar completamente o mundo de uma pessoa.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial",
+        link: ""
+    },
+
+    {
+        conteudo: "Você não pode mudar o passado, mas pode aprender com ele.",
+        resposta: "real",
+        fonte: "Referência: O Rei Leão — Disney",
+        link: ""
+    },
+
+    {
+        conteudo: "Às vezes, a diferença entre coragem e medo está apenas no próximo passo que decidimos dar.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial",
+        link: ""
+    }, 
+    {
+        conteudo: "Há vezes em que encontramos nosso destino, pelo caminho que tomamos para evita-lo.",
+        resposta:"real", 
+        fonte: "Citação feita em Kung Fu Panda 1 referenciada as grandes filosofias da China",
+        link:""
+
+    },
+    {
+        conteudo: "Tentei fugir de mim, mas onde eu ia eu tava.",
+        resposta: "real",
+        fonte: "Frase popular brasileira, de autoria frequentemente atribuída a Paulo Leminski",
+        link: ""
+    },
+
+    {
+        conteudo: "Quanto mais eu tentava encontrar meu caminho, mais percebia que talvez o problema fosse querer chegar antes de saber onde estava indo.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial",
+        link: ""
+    },
+
+    {
+        conteudo: "O essencial é invisível aos olhos.",
+        resposta: "real",
+        fonte: "Antoine de Saint-Exupéry — O Pequeno Príncipe",
+        link: ""
+    },
+
+    {
+        conteudo: "Eu tinha medo de perder o que nunca tive, e foi assim que descobri que algumas perdas começam antes mesmo de alguma coisa existir.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial",
+        link: ""
+    },
+
+    {
+        conteudo: "A vida é a arte do encontro, embora haja tanto desencontro pela vida.",
+        resposta: "real",
+        fonte: "Vinicius de Moraes — Samba da Bênção",
+        link: ""
+    },
+
+    {
+        conteudo: "Talvez sentir falta seja apenas a memória tentando ocupar um espaço que o presente deixou vazio.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial",
+        link: ""
+    },
+
+    {
+        conteudo: "O tempo é um rio que me arrebata, mas eu sou o rio.",
+        resposta: "real",
+        fonte: "Jorge Luis Borges — referência literária",
+        link: ""
+    },
+
+    {
+        conteudo: "Eu não queria voltar ao passado. Queria apenas voltar a ser quem eu era quando o passado ainda não tinha acontecido.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial",
+        link: ""
+    },
+
+    {
+        conteudo: "Não há lugar como nossa casa.",
+        resposta: "real",
+        fonte: "O Mágico de Oz — L. Frank Baum / adaptação cinematográfica",
+        link: ""
+    },
+
+    {
+        conteudo: "A gente passa metade da vida procurando respostas e a outra metade tentando lembrar qual era a pergunta.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial",
+        link: ""
+    },
+
+    {
+        conteudo: "Tudo vale a pena se a alma não é pequena.",
+        resposta: "real",
+        fonte: "Fernando Pessoa — Mar Português",
+        link: ""
+    },
+
+    {
+        conteudo: "Eu sabia exatamente o que queria, só não sabia por que queria, e talvez essa fosse a parte mais importante.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial",
+        link: ""
+    },
+
+    {
+        conteudo: "O que fazemos na vida ecoa na eternidade.",
+        resposta: "real",
+        fonte: "Gladiador — filme de 2000",
+        link: ""
+    },
+
+    {
+        conteudo: "Às vezes a única diferença entre desistir e continuar é o nome que damos ao próximo passo.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial",
+        link: ""
+    },
+
+    {
+        conteudo: "Ser ou não ser, eis a questão.",
+        resposta: "real",
+        fonte: "William Shakespeare — Hamlet",
+        link: ""
+    },
+
+    {
+        conteudo: "Passei tanto tempo tentando entender o que eu sentia que acabei sentindo aquilo que entendia.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial",
+        link: ""
+    },
+
+    {
+        conteudo: "O caminho de mil milhas começa com um único passo.",
+        resposta: "real",
+        fonte: "Laozi — Tao Te Ching",
+        link: ""
+    },
+
+    {
+        conteudo: "Eu me perdi procurando uma versão melhor de mim e só depois percebi que nunca tinha perguntado se queria ser outra pessoa.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial",
+        link: ""
+    },
+
+    {
+        conteudo: "A esperança é uma coisa boa, talvez a melhor de todas, e uma coisa boa nunca morre.",
+        resposta: "real",
+        fonte: "Um Sonho de Liberdade — filme de 1994",
+        link: ""
+    },
+
+    {
+        conteudo: "O problema de algumas lembranças é que elas continuam acontecendo dentro da gente mesmo depois que deixam de acontecer no mundo.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial",
+        link: ""
+    },
+
+    {
+        conteudo: "Conhece-te a ti mesmo.",
+        resposta: "real",
+        fonte: "Máxima associada ao Templo de Apolo em Delfos / tradição grega",
+        link: ""
+    },
+
+    {
+        conteudo: "Eu queria esquecer, mas até para esquecer eu precisava lembrar primeiro.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial",
+        link: ""
+    },
+
+    {
+        conteudo: "Aquele que conhece os outros é sábio; aquele que conhece a si mesmo é iluminado.",
+        resposta: "real",
+        fonte: "Laozi — Tao Te Ching",
+        link: ""
+    },
+
+    {
+        conteudo: "Talvez o silêncio não seja falta de palavras, mas excesso delas sem ninguém disposto a ouvir.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial",
+        link: ""
+    },
+
+    {
+        conteudo: "Depois de todo esse tempo? Sempre.",
+        resposta: "real",
+        fonte: "Harry Potter e as Relíquias da Morte — J. K. Rowling",
+        link: ""
+    },
+
+    {
+        conteudo: "Eu estava esperando o momento certo, mas talvez o momento certo estivesse esperando eu parar de esperar.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial",
+        link: ""
+    },
+
+    {
+        conteudo: "A vida não é medida pelo número de vezes que respiramos, mas pelos momentos que tiram nosso fôlego.",
+        resposta: "real",
+        fonte: "Frase popular; autoria frequentemente atribuída a Maya Angelou, sem confirmação definitiva",
+        link: ""
+    },
+
+    {
+        conteudo: "Se eu pudesse conversar com quem eu era cinco anos atrás, talvez eu não reconhecesse a pessoa, mas provavelmente reconheceria os medos.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial",
+        link: ""
+    },
+
+    {
+        conteudo: "Não importa o que você faz, você estará sempre diante de uma escolha.",
+        resposta: "real",
+        fonte: "Matrix — referência temática ao filme",
+        link: ""
+    },
+
+    {
+        conteudo: "No fim, algumas respostas não mudam aquilo que aconteceu. Só mudam a maneira como conseguimos continuar depois que entendemos.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial",
+        link: ""
+    }, 
+    {
+        conteudo: "Olá! No que posso ajudar hoje?",
+        resposta: "real",
+        fonte: "Fala típica de atendimento ao cliente",
+        link: ""
+    },
+
+    {
+        conteudo: "Olá! Sou seu assistente virtual. Como posso tornar seu dia mais fácil?",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial",
+        link: ""
+    },
+
+    {
+        conteudo: "Bom dia! Você gostaria de consultar seu saldo ou realizar outra operação?",
+        resposta: "real",
+        fonte: "Exemplo de atendimento bancário automatizado",
+        link: ""
+    },
+
+    {
+        conteudo: "Entendi. Vou analisar as informações fornecidas e tentar encontrar a melhor solução para você.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial",
+        link: ""
+    },
+
+    {
+        conteudo: "Por favor, aguarde enquanto verificamos seus dados.",
+        resposta: "real",
+        fonte: "Mensagem típica de sistema de atendimento",
+        link: ""
+    },
+
+    {
+        conteudo: "Parece que houve um pequeno problema. Podemos tentar novamente?",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial",
+        link: ""
+    },
+
+    {
+        conteudo: "Olá! Identificamos uma movimentação recente em sua conta. Em que podemos ajudar?",
+        resposta: "real",
+        fonte: "Exemplo de mensagem de atendimento bancário",
+        link: ""
+    },
+
+    {
+        conteudo: "Não consegui encontrar exatamente o que você procura, mas posso tentar de outra maneira.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial",
+        link: ""
+    },
+
+    {
+        conteudo: "Seu pedido foi recebido e já está sendo processado.",
+        resposta: "real",
+        fonte: "Mensagem típica de sistema de pedidos",
+        link: ""
+    },
+
+    {
+        conteudo: "Antes de continuarmos, preciso confirmar algumas informações para garantir que tudo esteja correto.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial",
+        link: ""
+    },
+
+    {
+        conteudo: "Obrigado por entrar em contato. Como podemos ajudá-lo?",
+        resposta: "real",
+        fonte: "Fala típica de atendimento ao cliente",
+        link: ""
+    },
+
+    {
+        conteudo: "Sua solicitação é importante para nós. Vou verificar o que aconteceu.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial",
+        link: ""
+    },
+
+    {
+        conteudo: "Digite uma opção para continuar: 1 — Pagamentos. 2 — Conta. 3 — Outros assuntos.",
+        resposta: "real",
+        fonte: "Exemplo de atendimento eletrônico",
+        link: ""
+    },
+
+    {
+        conteudo: "Entendo que essa situação possa ser frustrante. Vamos resolver isso passo a passo.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial",
+        link: ""
+    },
+
+    {
+        conteudo: "Seu atendimento foi encerrado. Caso precise de mais alguma coisa, estamos à disposição.",
+        resposta: "real",
+        fonte: "Mensagem típica de encerramento de atendimento",
+        link: ""
+    },
+
+    {
+        conteudo: "Posso ajudá-lo a encontrar uma resposta, mas talvez precise de mais algumas informações primeiro.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial",
+        link: ""
+    },
+
+    {
+        conteudo: "Olá, Maria! Vimos que você iniciou uma compra, mas não concluiu o pagamento.",
+        resposta: "real",
+        fonte: "Exemplo de mensagem automatizada de comércio eletrônico",
+        link: ""
+    },
+
+    {
+        conteudo: "Não tenho informações suficientes para responder com segurança. Você poderia explicar um pouco mais?",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial",
+        link: ""
+    },
+
+    {
+        conteudo: "Para sua segurança, nunca informe sua senha ou código de acesso neste atendimento.",
+        resposta: "real",
+        fonte: "Mensagem típica de atendimento bancário",
+        link: ""
+    },
+
+    {
+        conteudo: "Ótima pergunta. Existem algumas possibilidades, e a resposta depende do que você pretende fazer.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial",
+        link: ""
+    },
+
+    {
+        conteudo: "Estamos verificando a disponibilidade. Por favor, aguarde alguns instantes.",
+        resposta: "real",
+        fonte: "Mensagem típica de sistema de atendimento",
+        link: ""
+    },
+
+    {
+        conteudo: "Não se preocupe. Vamos analisar o problema juntos antes de decidir o que fazer.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial",
+        link: ""
+    },
+
+    {
+        conteudo: "Sua senha foi alterada com sucesso. Se você não realizou esta alteração, entre em contato imediatamente.",
+        resposta: "real",
+        fonte: "Exemplo de mensagem automática de segurança",
+        link: ""
+    },
+
+    {
+        conteudo: "Posso reformular a resposta de uma maneira mais simples, se isso ajudar.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial",
+        link: ""
+    },
+
+    {
+        conteudo: "Bem-vindo! Para começar, selecione uma das opções abaixo.",
+        resposta: "real",
+        fonte: "Mensagem típica de sistema de atendimento",
+        link: ""
+    },
+
+    {
+        conteudo: "Acredito que entendi o que você precisa, mas quero confirmar antes de continuar.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial",
+        link: ""
+    },
+
+    {
+        conteudo: "Seu protocolo de atendimento é 483721. Guarde este número para futuras consultas.",
+        resposta: "real",
+        fonte: "Exemplo de atendimento ao cliente",
+        link: ""
+    },
+
+    {
+        conteudo: "Posso fornecer uma resposta direta ou explicar o raciocínio por trás dela. Qual você prefere?",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial",
+        link: ""
+    },
+
+    {
+        conteudo: "Infelizmente, não foi possível concluir sua solicitação neste momento. Tente novamente mais tarde.",
+        resposta: "real",
+        fonte: "Mensagem típica de sistema automatizado",
+        link: ""
+    },
+
+    {
+        conteudo: "Obrigado pela pergunta. Vou considerar o contexto antes de responder para evitar uma conclusão precipitada.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial",
+        link: ""
+    }, 
+    {
+        conteudo: "As autoridades informaram nesta terça-feira que as buscas foram retomadas nas primeiras horas da manhã. Equipes especializadas percorrem a região enquanto familiares aguardam novas informações. Até o momento, não há previsão para o encerramento da operação.",
+        resposta: "real",
+        fonte: "Referência: texto jornalístico adaptado",
+        link: ""
+    },
+
+    {
+        conteudo: "O aumento das temperaturas registrado nos últimos dias mudou a rotina de moradores de diversas cidades. Com os termômetros acima da média, comerciantes relatam maior procura por bebidas e equipamentos de refrigeração, enquanto especialistas recomendam que a população evite atividades físicas nos horários de maior calor.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial em estilo jornalístico",
+        link: ""
+    },
+
+    {
+        conteudo: "Um apagão deixou milhares de pessoas sem energia durante a noite. Segundo a empresa responsável pelo fornecimento, uma falha em uma subestação provocou a interrupção do serviço. Técnicos foram enviados ao local e o abastecimento começou a ser restabelecido gradualmente durante a madrugada.",
+        resposta: "real",
+        fonte: "Referência: texto jornalístico adaptado",
+        link: ""
+    },
+
+    {
+        conteudo: "Uma nova tecnologia desenvolvida por pesquisadores promete reduzir significativamente o desperdício de água em áreas urbanas. O sistema utiliza sensores para identificar alterações no consumo e detectar possíveis vazamentos antes que eles provoquem grandes perdas. Os testes iniciais apresentaram resultados considerados positivos pela equipe responsável.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial em estilo jornalístico",
+        link: ""
+    },
+
+    {
+        conteudo: "O governo anunciou nesta manhã novas medidas para tentar reduzir os impactos do aumento dos preços. A proposta prevê alterações temporárias em determinados impostos e a criação de mecanismos de acompanhamento dos produtos considerados essenciais. O texto ainda deverá passar por análise antes de entrar em vigor.",
+        resposta: "real",
+        fonte: "Referência: texto jornalístico adaptado",
+        link: ""
+    },
+
+    {
+        conteudo: "Moradores de uma pequena cidade relataram ter visto uma luz incomum no céu durante a noite. Os registros feitos por celulares rapidamente circularam pelas redes sociais. Especialistas consultados afirmaram que fenômenos atmosféricos podem produzir efeitos semelhantes, embora ainda não tenham analisado diretamente as imagens.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial em estilo jornalístico",
+        link: ""
+    },
+
+    {
+        conteudo: "A empresa responsável pelo aplicativo confirmou que uma instabilidade afetou parte dos usuários nesta quarta-feira. Segundo a companhia, o problema começou durante uma atualização realizada nos servidores. O serviço foi normalizado algumas horas depois, e a empresa afirmou que trabalha para evitar novas ocorrências.",
+        resposta: "real",
+        fonte: "Referência: texto jornalístico adaptado",
+        link: ""
+    },
+
+    {
+        conteudo: "Pesquisadores identificaram uma mudança inesperada no comportamento de uma espécie de ave observada durante anos em uma região de floresta. Segundo os cientistas, os animais passaram a alterar os horários em que procuram alimento. Uma das hipóteses levantadas é que a mudança esteja relacionada às transformações recentes no ambiente.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial em estilo jornalístico",
+        link: ""
+    },
+
+    {
+        conteudo: "A polícia prendeu nesta quinta-feira um homem suspeito de participar do esquema investigado há meses. De acordo com as autoridades, a operação ocorreu em diferentes endereços e contou com dezenas de agentes. Documentos e equipamentos foram apreendidos e serão analisados durante a investigação.",
+        resposta: "real",
+        fonte: "Referência: texto jornalístico adaptado",
+        link: ""
+    },
+
+    {
+        conteudo: "Uma pequena biblioteca comunitária encontrou uma maneira diferente de incentivar a leitura entre jovens. Em vez de cobrar multas por atrasos, o espaço passou a oferecer atividades voluntárias como forma de compensação. A iniciativa começou com poucos participantes, mas ganhou adesão após ser divulgada nas redes sociais.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial em estilo jornalístico",
+        link: ""
+    },
+
+    {
+        conteudo: "O número de visitantes em parques públicos aumentou durante o último feriado. Famílias aproveitaram o período de temperaturas mais amenas para realizar atividades ao ar livre. Segundo funcionários, o movimento foi superior ao registrado no mesmo período do ano passado.",
+        resposta: "real",
+        fonte: "Referência: texto jornalístico adaptado",
+        link: ""
+    },
+
+    {
+        conteudo: "Uma equipe internacional de cientistas anunciou a descoberta de sinais que podem ajudar a compreender melhor a formação de determinados fenômenos espaciais. Os pesquisadores afirmam que os dados ainda precisam ser analisados com cautela, mas consideram que o resultado pode abrir novas possibilidades para estudos futuros.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial em estilo jornalístico",
+        link: ""
+    },
+
+    {
+        conteudo: "O acidente aconteceu no início da manhã, quando dois veículos colidiram em uma das principais avenidas da cidade. O trânsito precisou ser parcialmente interrompido enquanto equipes de emergência trabalhavam no local. Segundo informações iniciais, algumas pessoas foram encaminhadas para hospitais da região.",
+        resposta: "real",
+        fonte: "Referência: texto jornalístico adaptado",
+        link: ""
+    },
+
+    {
+        conteudo: "Uma pesquisa realizada com moradores de diferentes regiões apontou que o tempo gasto diariamente em deslocamentos influencia diretamente a percepção de qualidade de vida. Os participantes que relataram trajetos mais longos também apresentaram maior tendência a considerar mudanças de rotina, mesmo quando isso significava aumentar os custos mensais.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial em estilo jornalístico",
+        link: ""
+    },
+
+    {
+        conteudo: "As fortes chuvas provocaram alagamentos em diferentes pontos da cidade nesta segunda-feira. Equipes da defesa civil foram mobilizadas para atender ocorrências e orientar moradores de áreas consideradas de risco. A previsão indica possibilidade de novas pancadas ao longo do dia.",
+        resposta: "real",
+        fonte: "Referência: texto jornalístico adaptado",
+        link: ""
+    },
+
+    {
+        conteudo: "Uma escola pública decidiu substituir parte das aulas tradicionais por projetos desenvolvidos pelos próprios alunos. A proposta permite que os estudantes escolham problemas do cotidiano e desenvolvam soluções em grupo. Professores afirmam que a mudança aumentou a participação em sala, embora também tenha criado novos desafios para a avaliação.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial em estilo jornalístico",
+        link: ""
+    },
+
+    {
+        conteudo: "O mercado financeiro encerrou o dia com oscilações após investidores reagirem aos novos dados econômicos divulgados pela manhã. Analistas afirmaram que o movimento refletiu principalmente as expectativas em relação às próximas decisões das autoridades monetárias.",
+        resposta: "real",
+        fonte: "Referência: texto jornalístico adaptado",
+        link: ""
+    },
+
+    {
+        conteudo: "Uma cidade decidiu instalar bancos inteligentes em algumas praças. Equipados com painéis solares, os dispositivos oferecem iluminação noturna e carregamento para celulares. O projeto ainda está em fase experimental, e a prefeitura pretende avaliar o custo de manutenção antes de ampliar a iniciativa.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial em estilo jornalístico",
+        link: ""
+    },
+
+    {
+        conteudo: "O incêndio começou durante a madrugada e rapidamente chamou a atenção dos moradores. Bombeiros chegaram ao local pouco depois e conseguiram controlar as chamas antes que atingissem os imóveis vizinhos. As causas ainda estão sendo investigadas pelas autoridades.",
+        resposta: "real",
+        fonte: "Referência: texto jornalístico adaptado",
+        link: ""
+    },
+
+    {
+        conteudo: "Especialistas alertam que o crescimento acelerado das cidades pode aumentar a sensação de isolamento entre moradores. Segundo pesquisadores, a existência de grandes áreas urbanas não garante necessariamente maior interação social, especialmente quando espaços públicos deixam de ser utilizados como pontos de convivência.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial em estilo jornalístico",
+        link: ""
+    },
+
+    {
+        conteudo: "Uma nova exposição abriu as portas nesta semana reunindo obras de artistas de diferentes gerações. A mostra ocupa três salas de um centro cultural e apresenta trabalhos que exploram temas relacionados à memória, tecnologia e mudanças sociais. A entrada é gratuita durante os primeiros dias.",
+        resposta: "real",
+        fonte: "Referência: texto jornalístico adaptado",
+        link: ""
+    },
+
+    {
+        conteudo: "Um estudo publicado recentemente sugere que pequenas mudanças na rotina podem produzir efeitos significativos na produtividade. Os pesquisadores acompanharam participantes durante várias semanas e observaram que aqueles que estabeleceram horários mais consistentes apresentaram maior facilidade para concluir tarefas.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial em estilo jornalístico",
+        link: ""
+    },
+
+    {
+        conteudo: "O aeroporto registrou atrasos em dezenas de voos nesta sexta-feira. A empresa responsável informou que as condições meteorológicas contribuíram para a alteração dos horários. Passageiros foram orientados a consultar os canais oficiais antes de se dirigirem aos terminais.",
+        resposta: "real",
+        fonte: "Referência: texto jornalístico adaptado",
+        link: ""
+    },
+
+    {
+        conteudo: "Uma equipe de arqueólogos encontrou objetos que podem ajudar a compreender melhor os hábitos de uma antiga comunidade que viveu na região há milhares de anos. Entre os materiais estão ferramentas, fragmentos de cerâmica e restos de estruturas que ainda serão estudados pelos pesquisadores.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial em estilo jornalístico",
+        link: ""
+    },
+
+    {
+        conteudo: "O resultado da pesquisa surpreendeu os próprios investigadores. Embora a expectativa inicial fosse encontrar uma diferença significativa entre os grupos analisados, os dados mostraram comportamentos mais semelhantes do que o previsto. Novos estudos deverão ser realizados para confirmar as conclusões.",
+        resposta: "real",
+        fonte: "Referência: texto jornalístico adaptado",
+        link: ""
+    }, 
+    {
+        conteudo: "A tecnologia deixou de ser apenas uma ferramenta utilizada por especialistas e passou a fazer parte das decisões mais comuns do cotidiano, desde o trabalho até a maneira como consumimos informação.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial em estilo de revista",
+        link: ""
+    },
+
+    {
+        conteudo: "O futuro sempre chega antes que estejamos preparados para ele.",
+        resposta: "real",
+        fonte: "Referência: TIME Magazine — frase/paráfrase de conteúdo editorial sobre tecnologia",
+        link: ""
+    },
+
+    {
+        conteudo: "Durante décadas, os cientistas observaram o céu tentando encontrar sinais que pudessem responder a uma das perguntas mais antigas da humanidade: estamos sozinhos no universo?",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial em estilo de revista científica",
+        link: ""
+    },
+
+    {
+        conteudo: "A imaginação é mais importante que o conhecimento.",
+        resposta: "real",
+        fonte: "Referência: entrevista de Albert Einstein publicada na revista The Saturday Evening Post",
+        link: ""
+    },
+
+    {
+        conteudo: "Nas grandes cidades, o silêncio se tornou um luxo. Mesmo quando não percebemos, somos constantemente cercados por motores, notificações, conversas e sinais que disputam nossa atenção.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial em estilo de revista",
+        link: ""
+    },
+
+    {
+        conteudo: "A descoberta não aconteceu em um laboratório perfeitamente organizado. Segundo os pesquisadores, o resultado surgiu depois de uma sequência de tentativas que inicialmente pareciam não levar a lugar algum.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial em estilo de revista científica",
+        link: ""
+    },
+
+    {
+        conteudo: "A Terra é azul.",
+        resposta: "real",
+        fonte: "Referência: cobertura da revista LIFE sobre a fotografia Earthrise e a exploração espacial",
+        link: ""
+    },
+
+    {
+        conteudo: "O que comemos pode influenciar muito mais do que nosso peso. Pesquisas recentes indicam uma relação cada vez maior entre alimentação, sono, humor e funcionamento do cérebro.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial em estilo de revista de ciência e saúde",
+        link: ""
+    },
+
+    {
+        conteudo: "A música popular não apenas acompanha mudanças culturais; em muitos momentos, ela também ajuda a provocá-las.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial em estilo de revista cultural",
+        link: ""
+    },
+
+    {
+        conteudo: "O homem que não lê bons livros não tem vantagem sobre o homem que não sabe lê-los.",
+        resposta: "real",
+        fonte: "Referência: frase atribuída a Mark Twain, frequentemente reproduzida em publicações e revistas literárias",
+        link: ""
+    },
+
+    {
+        conteudo: "A inteligência artificial está começando a transformar profissões que, até poucos anos atrás, pareciam depender exclusivamente de criatividade humana.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial em estilo de revista de tecnologia",
+        link: ""
+    },
+
+    {
+        conteudo: "Em uma época em que quase tudo pode ser fotografado, guardar uma imagem deixou de significar necessariamente preservar uma memória.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial em estilo de revista cultural",
+        link: ""
+    },
+
+    {
+        conteudo: "O espaço não é apenas um lugar distante. Ele também é um laboratório onde podemos observar fenômenos impossíveis de reproduzir facilmente na Terra.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial em estilo de revista científica",
+        link: ""
+    },
+
+    {
+        conteudo: "A melhor maneira de prever o futuro é inventá-lo.",
+        resposta: "real",
+        fonte: "Referência: frase associada a Alan Kay e amplamente publicada em veículos de tecnologia",
+        link: ""
+    },
+
+    {
+        conteudo: "Pesquisadores estão cada vez mais interessados em uma pergunta simples: por que algumas pessoas conseguem dormir profundamente enquanto outras acordam várias vezes durante a noite?",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial em estilo de revista científica",
+        link: ""
+    },
+
+    {
+        conteudo: "Não é possível compreender uma sociedade olhando apenas para aquilo que ela produz. Também é preciso observar aquilo que ela escolhe consumir.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial em estilo de revista de comportamento",
+        link: ""
+    },
+
+    {
+        conteudo: "O computador pessoal é talvez a ferramenta mais importante que já inventamos para ampliar a capacidade da mente humana.",
+        resposta: "real",
+        fonte: "Referência: conteúdo editorial e entrevistas sobre tecnologia — TIME / publicações de tecnologia",
+        link: ""
+    },
+
+    {
+        conteudo: "Uma pequena mudança na rotina pode parecer insignificante quando observada durante um único dia. Depois de meses, porém, o efeito acumulado pode ser surpreendente.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial em estilo de revista",
+        link: ""
+    },
+
+    {
+        conteudo: "A fotografia não mostra apenas aquilo que estava diante da câmera. Ela também registra aquilo que o fotógrafo decidiu deixar de fora.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial em estilo de revista de fotografia",
+        link: ""
+    },
+
+    {
+        conteudo: "A ciência avança quando as evidências conseguem sobreviver às nossas expectativas.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial em estilo de revista científica",
+        link: ""
+    },
+
+    {
+        conteudo: "A única constante na vida é a mudança.",
+        resposta: "real",
+        fonte: "Referência: Heráclito — frase amplamente publicada em revistas e ensaios de filosofia",
+        link: ""
+    },
+
+    {
+        conteudo: "Durante anos, especialistas acreditaram que determinado comportamento era resultado principalmente de fatores sociais. Novas evidências, porém, sugerem que a explicação pode ser muito mais complexa.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial em estilo de revista científica",
+        link: ""
+    },
+
+    {
+        conteudo: "Uma revista não precisa apenas contar o que aconteceu. Em muitos casos, seu papel é explicar por que aquilo importa.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial em estilo editorial",
+        link: ""
+    },
+
+    {
+        conteudo: "A informação quer ser livre.",
+        resposta: "real",
+        fonte: "Referência: Steven Levy — Hackers: Heroes of the Computer Revolution / princípio associado à cultura hacker",
+        link: ""
+    },
+
+    {
+        conteudo: "O celular mudou a maneira como registramos nossas vidas, mas talvez a transformação mais profunda tenha sido outra: passamos a esperar que todos os momentos fossem compartilháveis.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial em estilo de revista de comportamento",
+        link: ""
+    },
+
+    {
+        conteudo: "A internet não criou a necessidade humana de atenção. Ela apenas encontrou uma maneira extremamente eficiente de transformá-la em produto.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial em estilo de revista de tecnologia",
+        link: ""
+    },
+
+    {
+        conteudo: "O mundo é grande demais para ser conhecido por uma única pessoa, mas pequeno o suficiente para que nossas escolhas tenham consequências inesperadas.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial em estilo de revista",
+        link: ""
+    },
+
+    {
+        conteudo: "A curiosidade é uma das características que mais claramente distingue aqueles que simplesmente recebem informação daqueles que realmente procuram conhecimento.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial em estilo de revista de ciência",
+        link: ""
+    },
+
+    {
+        conteudo: "Vivemos em uma época em que temos acesso a mais informação do que qualquer geração anterior, mas isso não significa que saibamos mais.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial em estilo de revista de tecnologia",
+        link: ""
+    },
+
+    {
+        conteudo: "A história raramente acontece de uma única vez. Ela é construída por pequenas decisões que, quando vistas muitos anos depois, parecem inevitáveis.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial em estilo de revista de história",
+        link: ""
+    },
+    {
+        conteudo:"Não sei só sei que foi assim", 
+        resposta: "real", 
+        fonte:"Auto da Compadecida, obra de Ariano Suassuna"
+    },
+    {
+        conteudo: "A inteligência artificial não está apenas mudando a maneira como usamos computadores. Ela está mudando a própria ideia do que significa trabalhar com informação.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial",
+        link: ""
+    },
+
+    {
+        conteudo: "The future is already here — it's just not very evenly distributed.",
+        resposta: "real",
+        fonte: "William Gibson — frase publicada em contexto de entrevista e amplamente reproduzida pela imprensa",
+        link: ""
+    },
+
+    {
+        conteudo: "Durante muito tempo, acreditamos que estar conectado significava estar próximo. Hoje, pesquisadores começam a investigar se a conexão permanente pode produzir justamente o efeito contrário.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial em estilo de revista",
+        link: ""
+    },
+
+    {
+        conteudo: "A imaginação é mais importante que o conhecimento.",
+        resposta: "real",
+        fonte: "Albert Einstein — entrevista ao The Saturday Evening Post, 1929",
+        link: ""
+    },
+
+    {
+        conteudo: "O que parece uma revolução tecnológica pode ser, na verdade, uma mudança muito mais silenciosa: a transformação das pequenas decisões que tomamos todos os dias.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial em estilo de revista de tecnologia",
+        link: ""
+    },
+
+    {
+        conteudo: "A Terra é azul.",
+        resposta: "real",
+        fonte: "Referência: cobertura da revista LIFE sobre a fotografia Earthrise e o programa Apollo",
+        link: ""
+    },
+
+    {
+        conteudo: "Em uma cidade onde quase todos carregam uma câmera no bolso, registrar um acontecimento deixou de ser algo especial. O difícil agora é decidir qual dos milhões de registros merece atenção.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial em estilo de revista",
+        link: ""
+    },
+
+    {
+        conteudo: "A melhor maneira de prever o futuro é inventá-lo.",
+        resposta: "real",
+        fonte: "Alan Kay — frase amplamente publicada em veículos de tecnologia",
+        link: ""
+    },
+
+    {
+        conteudo: "Uma descoberta científica raramente acontece da maneira como aparece nos livros. Antes do resultado existe uma sequência de erros, hipóteses abandonadas e perguntas que ninguém sabia responder.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial em estilo de revista científica",
+        link: ""
+    },
+
+    {
+        conteudo: "A ciência é uma maneira de tentar não enganar a nós mesmos.",
+        resposta: "real",
+        fonte: "Richard Feynman — ideia registrada em palestras e entrevistas",
+        link: ""
+    },
+
+    {
+        conteudo: "Talvez o maior efeito das redes sociais não tenha sido criar novas formas de comunicação, mas tornar impossível ignorar quantas pessoas estão falando ao mesmo tempo.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial em estilo de revista de comportamento",
+        link: ""
+    },
+
+    {
+        conteudo: "O futuro sempre chega rápido demais e na ordem errada.",
+        resposta: "real",
+        fonte: "Douglas Adams — frase associada a sua obra e ensaios sobre tecnologia",
+        link: ""
+    },
+
+    {
+        conteudo: "Os pesquisadores ainda não sabem explicar completamente o fenômeno. Os primeiros resultados, entretanto, indicam que aquilo que parecia ser uma simples coincidência pode esconder uma relação mais profunda.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial em estilo de revista científica",
+        link: ""
+    },
+
+    {
+        conteudo: "A informação quer ser livre.",
+        resposta: "real",
+        fonte: "Steven Levy — Hackers: Heroes of the Computer Revolution",
+        link: ""
+    },
+
+    {
+        conteudo: "Em menos de uma geração, o telefone deixou de ser um aparelho usado para falar com alguém e passou a ser o objeto através do qual grande parte da vida acontece.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial em estilo de revista de tecnologia",
+        link: ""
+    },
+
+    {
+        conteudo: "A vida não é medida pelo número de vezes que respiramos, mas pelos momentos que tiram nosso fôlego.",
+        resposta: "real",
+        fonte: "Frase popular; autoria frequentemente atribuída a Maya Angelou, mas sem confirmação definitiva",
+        link: ""
+    },
+
+    {
+        conteudo: "A diferença entre uma máquina inteligente e uma máquina útil pode estar justamente na capacidade de reconhecer quando não sabe o suficiente.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial",
+        link: ""
+    },
+
+    {
+        conteudo: "Não é o mais forte que sobrevive, nem o mais inteligente, mas o que melhor se adapta às mudanças.",
+        resposta: "real",
+        fonte: "Frase frequentemente atribuída a Charles Darwin; atribuição considerada duvidosa",
+        link: ""
+    },
+
+    {
+        conteudo: "A memória humana não funciona como um arquivo. Cada vez que lembramos de alguma coisa, reconstruímos parte daquela experiência com as informações que temos no presente.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial em estilo de revista de ciência",
+        link: ""
+    },
+
+    {
+        conteudo: "O computador é a bicicleta da mente.",
+        resposta: "real",
+        fonte: "Steve Jobs — frase registrada em entrevistas e amplamente publicada pela imprensa",
+        link: ""
+    },
+
+    {
+        conteudo: "Existe uma ironia no excesso de informação: quanto mais fácil se torna encontrar uma resposta, menos tempo dedicamos para descobrir se a pergunta estava correta.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial em estilo de revista",
+        link: ""
+    },
+
+    {
+        conteudo: "A curiosidade é o que mantém a mente aberta para possibilidades que ainda não existem.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial",
+        link: ""
+    },
+
+    {
+        conteudo: "O homem que faz uma pergunta é um tolo por um minuto; o homem que não pergunta é um tolo por toda a vida.",
+        resposta: "real",
+        fonte: "Provérbio chinês tradicional",
+        link: ""
+    },
+
+    {
+        conteudo: "Talvez a tecnologia mais poderosa não seja aquela que faz mais coisas por nós, mas aquela que muda quais coisas consideramos importantes fazer.",
+        resposta: "ia",
+        fonte: "Texto criado por inteligência artificial em estilo de revista de tecnologia",
+        link: ""
+    },
+
+    {
+        conteudo: "A única maneira de fazer um ótimo trabalho é amar o que você faz.",
+        resposta: "real",
+        fonte: "Steve Jobs — discurso de Stanford, 2005",
+        link: ""
+    }
+
+     
+
+
+
+
+
+];
+
+
+
+/* =========================================================
+   VARIÁVEIS
+========================================================= */
+
+let desafios = [];
+
+let atual = 0;
+
+let pontos = 0;
+
+let respondeu = false;
+
+let metaDeAcertos = 0;
+
+
+
+/* =========================================================
+   EMBARALHAR
+========================================================= */
+
+function embaralhar(array) {
+
+    const copia = [...array];
+
+    for (
+        let i = copia.length - 1;
+        i > 0;
+        i--
+    ) {
+
+        const j =
+            Math.floor(
+                Math.random() * (i + 1)
+            );
+
+        [
+            copia[i],
+            copia[j]
+        ] =
+        [
+            copia[j],
+            copia[i]
+        ];
+
+    }
+
+    return copia;
+
+}
+
+
+
+/* =========================================================
+   PREPARAR OS DESAFIOS
+========================================================= */
+
+function prepararDesafios() {
+
+    let lista = [];
+
+
+    /* IMAGENS */
+
+    imagens.forEach(item => {
+
+        lista.push({
+
+            tipo: "imagem",
+
+            arquivo: item.arquivo,
+
+            resposta: item.resposta,
+
+            fonte: item.fonte,
+
+            link: item.link
+
+        });
+
+    });
+
+
+    /* TEXTOS */
+
+    textos.forEach(item => {
+
+        lista.push({
+
+            tipo: "texto",
+
+            conteudo: item.conteudo,
+
+            resposta: item.resposta,
+
+            fonte: item.fonte,
+
+            link: item.link
+
+        });
+
+    });
+
+
+    /* EMBARALHA */
+
+    desafios =
+        embaralhar(lista);
+
+}
+
+
+
+/* =========================================================
+   COMEÇAR
+========================================================= */
+
+document
+    .getElementById("comecar")
+    .addEventListener(
+        "click",
+        iniciarJogo
+    );
+
+
+function iniciarJogo() {
+
+    prepararDesafios();
+
+
+    if (desafios.length === 0) {
+
+        alert(
+            "Você precisa adicionar pelo menos uma imagem ou texto."
+        );
+
+        return;
+
+    }
+
+    const campoQuantidade =
+        document.getElementById("quantidadePerguntas");
+
+    const campoMeta =
+        document.getElementById("acertosPremio");
+
+    const quantidadeEscolhida =
+        Number.parseInt(campoQuantidade.value, 10);
+
+    const metaEscolhida =
+        Number.parseInt(campoMeta.value, 10);
+
+    const quantidadeDaRodada =
+        Math.min(
+            desafios.length,
+            Math.max(1, quantidadeEscolhida || 1)
+        );
+
+    const totalDisponivel =
+        desafios.length;
+
+    desafios =
+        desafios.slice(0, quantidadeDaRodada);
+
+    metaDeAcertos =
+        Math.min(
+            quantidadeDaRodada,
+            Math.max(1, metaEscolhida || 1)
+        );
+
+    campoQuantidade.value = quantidadeDaRodada;
+    campoQuantidade.max = totalDisponivel;
+    campoMeta.value = metaDeAcertos;
+    campoMeta.max = quantidadeDaRodada;
+
+
+    atual = 0;
+
+    pontos = 0;
+
+
+    document
+        .getElementById("pontos")
+        .textContent = pontos;
+
+
+    document
+        .getElementById("total")
+        .textContent =
+        desafios.length;
+
+
+    document
+        .getElementById("intro")
+        .style.display = "none";
+
+
+    document
+        .getElementById("final")
+        .style.display = "none";
+
+
+    document
+        .getElementById("jogo")
+        .style.display = "block";
+
+
+    mostrarDesafio();
+
+}
+
+
+
+/* =========================================================
+   MOSTRAR DESAFIO
+========================================================= */
+
+function mostrarDesafio() {
+
+    respondeu = false;
+
+
+    const desafio =
+        desafios[atual];
+
+
+    const imagem =
+        document.getElementById("imagem");
+
+
+    const texto =
+        document.getElementById("texto");
+
+
+    const fonte =
+        document.getElementById("fonte");
+
+
+    const resultado =
+        document.getElementById("resultado");
+
+
+    const proximo =
+        document.getElementById("proximo");
+
+
+    const botoes =
+        document.querySelectorAll(".botoes .botao");
+
+
+    /* NÚMERO */
+
+    document
+        .getElementById("numero")
+        .textContent =
+        atual + 1;
+
+
+    /* ESCONDER */
+
+    imagem.style.display = "none";
+
+    texto.style.display = "none";
+
+    fonte.style.display = "none";
+
+    resultado.style.display = "none";
+
+    proximo.style.display = "none";
+
+
+    /* ATIVAR BOTÕES */
+
+    botoes.forEach(botao => {
+
+        botao.disabled = false;
+
+    });
+
+
+    /* =====================================================
+       IMAGEM
+    ===================================================== */
+
+    if (
+        desafio.tipo === "imagem"
+    ) {
+
+        imagem.src =
+            desafio.arquivo;
+
+        imagem.style.display =
+            "block";
+
+    }
+
+
+    /* =====================================================
+       TEXTO
+    ===================================================== */
+
+    if (
+        desafio.tipo === "texto"
+    ) {
+
+        texto.textContent =
+            desafio.conteudo;
+
+        texto.style.display =
+            "block";
+
+    }
+
+}
+
+
+
+/* =========================================================
+   RESPONDER
+========================================================= */
+
+function responder(escolha) {
+
+    if (respondeu) {
+
+        return;
+
+    }
+
+
+    respondeu = true;
+
+
+    const desafio =
+        desafios[atual];
+
+
+    const resultado =
+        document.getElementById(
+            "resultado"
+        );
+
+
+    const fonte =
+        document.getElementById(
+            "fonte"
+        );
+
+
+    const proximo =
+        document.getElementById(
+            "proximo"
+        );
+
+
+    const botoes =
+        document.querySelectorAll(
+            ".botoes .botao"
+        );
+
+
+    /* DESATIVA OS BOTÕES */
+
+    botoes.forEach(botao => {
+
+        botao.disabled = true;
+
+    });
+
+
+    /* =====================================================
+       VERIFICA RESPOSTA
+    ===================================================== */
+
+    if (
+        escolha ===
+        desafio.resposta
+    ) {
+
+        pontos++;
+
+
+        document
+            .getElementById("pontos")
+            .textContent =
+            pontos;
+
+
+        resultado.className =
+            "acertou";
+
+
+        resultado.innerHTML =
+            "🔥 ACERTOU!" +
+            "<span class='detalhe'>" +
+            "Boa! Você ganhou 1 ponto." +
+            "</span>";
+
+    }
+
+    else {
+
+        resultado.className =
+            "errou";
+
+
+        resultado.innerHTML =
+            "❌ ERROU!" +
+            "<span class='detalhe'>" +
+            "A resposta correta era: " +
+            desafio.resposta.toUpperCase() +
+            "</span>";
+
+    }
+
+
+    resultado.style.display =
+        "block";
+
+
+    /* =====================================================
+       MOSTRAR FONTE
+    ===================================================== */
+
+    if (desafio.fonte) {
+
+        if (desafio.link) {
+
+            fonte.innerHTML =
+                "<strong>Fonte:</strong> " +
+                "<a href='" +
+                desafio.link +
+                "' target='_blank' rel='noopener noreferrer'>" +
+                desafio.fonte +
+                " ↗" +
+                "</a>";
+
+        }
+
+        else {
+
+            fonte.innerHTML =
+                "<strong>Fonte:</strong> " +
+                desafio.fonte;
+
+        }
+
+
+        fonte.style.display =
+            "block";
+
+    }
+
+
+    /* =====================================================
+       BOTÃO PRÓXIMO
+    ===================================================== */
+
+    proximo.style.display =
+        "block";
+
+
+    if (
+        atual ===
+        desafios.length - 1
+    ) {
+
+        proximo.textContent =
+            "VER RESULTADO";
+
+    }
+
+}
+
+
+
+/* =========================================================
+   PRÓXIMO DESAFIO
+========================================================= */
+
+function proximoDesafio() {
+
+    atual++;
+
+
+    if (
+        atual >=
+        desafios.length
+    ) {
+
+        finalizarJogo();
+
+        return;
+
+    }
+
+
+    mostrarDesafio();
+
+}
+
+
+
+/* =========================================================
+   FINAL
+========================================================= */
+
+function finalizarJogo() {
+
+    document
+        .getElementById("jogo")
+        .style.display =
+        "none";
+
+
+    document
+        .getElementById("final")
+        .style.display =
+        "flex";
+
+
+    const total =
+        desafios.length;
+
+
+    const porcentagem =
+        Math.round(
+            (pontos / total) * 100
+        );
+
+
+    document
+        .getElementById("pontosFinal")
+        .textContent =
+        pontos +
+        " / " +
+        total;
+
+
+    document
+        .getElementById("porcentagem")
+        .textContent =
+        porcentagem + "%";
+
+
+    const premioFinal =
+        document.getElementById("premioFinal");
+
+    const ganhouPremio =
+        pontos >= metaDeAcertos;
+
+    premioFinal.className =
+        "final-premio " +
+        (ganhouPremio ? "premio-ganho" : "premio-perdido");
+
+    premioFinal.textContent =
+        ganhouPremio
+            ? "🎁 Prêmio desbloqueado! Meta de " + metaDeAcertos + " acertos atingida."
+            : "🥲 Quase lá: eram necessários " + metaDeAcertos + " acertos para o prêmio.";
+
+
+    let mensagem;
+
+    if (porcentagem === 100) {
+
+        mensagem = "Aura máxima: até o algoritmo pediu sua bênção.";
+
+    }
+
+    else if (porcentagem >= 80) {
+
+        mensagem = "Você está vendo pixels em 4D. Farmou aura com folga.";
+
+    }
+
+    else if (porcentagem >= 60) {
+
+        mensagem = "Boa leitura! A IA quase conseguiu te confundir, mas não hoje.";
+
+    }
+
+    else if (porcentagem >= 40) {
+
+        mensagem = "Foi equilibrado: sua aura está carregando, aguarde alguns pixels.";
+
+    }
+
+    else {
+
+        mensagem = "A IA te deu um nó, mas tudo bem: ela também erra o semáforo.";
+
+    }
+
+
+    document
+        .getElementById("mensagemFinal")
+        .textContent = mensagem;
+
+}
+
+
+
+/* =========================================================
+   REINICIAR
+========================================================= */
+
+function reiniciarJogo() {
+
+    document
+        .getElementById("final")
+        .style.display =
+        "none";
+
+
+    document
+        .getElementById("intro")
+        .style.display =
+        "flex";
+
+}
+
+</script>
+
+</body>
+</html>
